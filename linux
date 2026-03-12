@@ -1,0 +1,21 @@
+# 1. Check if virtualization is supported (should output 1 or more)
+egrep -c '(vmx|svm)' /proc/cpuinfo  [cite: 2063]
+
+# 2. Update package list
+sudo apt update  [cite: 2076]
+
+# 3. Install KVM and required virtualization tools
+sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager -y  [cite: 2113]
+
+# 4. Enable and start the libvirt service
+sudo systemctl enable --now libvirtd  [cite: 2148]
+
+# 5. Check if the service is running (Press 'q' to exit the status screen)
+sudo systemctl status libvirtd  [cite: 2150]
+
+# 6. Add your current user to the libvirt and kvm groups
+sudo usermod -aG libvirt $USER  [cite: 2181]
+sudo usermod -aG kvm $USER  [cite: 2182]
+
+# 7. Download the Ubuntu Server ISO for your virtual machine
+wget https://releases.ubuntu.com/22.04/ubuntu-22.04.4-live-server-amd64.iso  [cite: 2193]
